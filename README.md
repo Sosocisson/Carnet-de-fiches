@@ -22,9 +22,24 @@ Ouvre l'adresse dans **Safari**, touche le bouton **Partager**, puis **Sur l'éc
 - Les fiches, les matières et les images sont enregistrées **dans le navigateur de l'appareil** (IndexedDB). Rien n'est envoyé sur GitHub ni ailleurs.
 - Chaque appareil a son propre carnet. Pour passer d'un appareil à l'autre, utilise *Exporter* sur le premier et *Importer* sur le second. Le fichier peut transiter par iCloud Drive ou AirDrop.
 
+## Lire, surligner, modifier
+
+- Une fiche s'ouvre **en lecture**, comme une feuille de papier, sans barre d'outils.
+- Sélectionne un passage : une petite bulle propose **5 surligneurs pastel** (et une croix pour retirer).
+- Le bouton **Modifier** affiche les outils ; **Terminé** revient à la lecture.
+- Coller ou glisser une **image** l'ajoute à la fiche (même depuis la lecture : la fiche passe en modification).
+- L'œil **Se tester** cache les passages surlignés ; touche-les pour vérifier ta réponse.
+
+## Écrire avec l'Apple Pencil
+
+- En modification, le bouton « gribouillis » insère une **zone d'écriture** dans la fiche. Le stylet écrit (la pression règle l'épaisseur), le doigt fait défiler la page. Le bouton **Doigt** permet aussi d'écrire au doigt.
+- Outils de la zone : stylo (5 encres, 3 épaisseurs), surligneur, gomme, fond lignes/carreaux/uni, agrandir, annuler.
+- La zone grandit toute seule quand tu écris en bas.
+- Tu peux aussi écrire directement dans le texte avec le Pencil : la fonction **Griffonner** (Scribble) de l'iPad transforme ton écriture en texte.
+
 ## Polices
 
-*Réglages › Typographie* propose :
+Par défaut, les fiches utilisent l'écriture manuscrite **Edu AU VIC WA NT Hand**, incluse dans l'appli (elle marche hors connexion). *Réglages › Fiches* propose aussi :
 
 - les polices Apple / système : SF Pro, SF Pro Rounded, New York, SF Mono, Avenir Next, etc. ;
 - **n'importe quelle police Google Fonts** : tape son nom exact, par exemple `Inter` ou `Source Serif 4` ;
@@ -49,7 +64,7 @@ Sans clé, tout le reste fonctionne. Un texte collé est simplement nettoyé et 
 
 ## Mettre à jour l'appli
 
-Après avoir modifié des fichiers, change la ligne `const VERSION = 'mes-fiches-v1';` dans `sw.js` (`v2`, `v3`…). Les appareils récupèrent ainsi la nouvelle version.
+Après avoir modifié des fichiers, change la ligne `const VERSION = 'mes-fiches-v3';` dans `sw.js` (`v2`, `v3`…). Les appareils récupèrent ainsi la nouvelle version.
 
 ## Contenu du dossier
 
@@ -59,4 +74,4 @@ Après avoir modifié des fichiers, change la ligne `const VERSION = 'mes-fiches
 | `app.js` | Toute la logique de l'appli |
 | `sw.js` | Fonctionnement hors connexion |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
-| `vendor/` | Bibliothèques incluses : DOMPurify (nettoyage du HTML collé) et html2pdf.js (export PDF), avec leurs licences |
+| `vendor/` | Bibliothèques incluses : DOMPurify (nettoyage du HTML collé), html2pdf.js (export PDF) et la police Edu Hand (`vendor/fonts`), avec leurs licences |

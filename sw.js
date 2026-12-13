@@ -1,7 +1,7 @@
 /* Service worker : l'appli fonctionne hors connexion une fois ouverte une première fois.
    Après une mise à jour de l'appli, augmente le numéro de VERSION ci-dessous. */
-const VERSION = 'mes-fiches-v2';
-const CORE = ['./', './index.html', './app.js', './manifest.webmanifest', './vendor/purify.min.js', './vendor/html2pdf.bundle.min.js',
+const VERSION = 'mes-fiches-v3';
+const CORE = ['./', './index.html', './app.js', './manifest.webmanifest', './vendor/purify.min.js', './vendor/html2pdf.bundle.min.js', './vendor/fonts/edu-hand-latin.woff2', './vendor/fonts/edu-hand-latin-ext.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
